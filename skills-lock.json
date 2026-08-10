@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "remotion": {
+      "source": "nexu-io/open-design",
+      "sourceType": "github",
+      "skillPath": "skills/remotion/SKILL.md",
+      "computedHash": "3d2559055d3157a2d54c3cb4ea8346b0cdbad7641b42356702c63259ac089b2d"
+    }
+  }
+}
