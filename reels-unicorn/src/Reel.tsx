@@ -1,6 +1,15 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { FPS, SLIDES } from './script';
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { FPS } from './script';
+import { AUDIO_OFFSET, FLASH_AT_SECONDS, TIMELINE } from './timeline';
 import { Slide } from './Slide';
 import { Captions } from './Captions';
 
@@ -41,10 +50,10 @@ const Badge: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-/** Спалах у білий на переломі «біль → рішення» (кінець 5-го слайда). */
+/** Спалах у білий на переломі «біль → рішення». */
 const MoodFlash: React.FC = () => {
   const frame = useCurrentFrame();
-  const at = Math.round(30 * FPS);
+  const at = Math.round(FLASH_AT_SECONDS * FPS);
   const opacity = interpolate(frame, [at - 3, at, at + 4], [0, 0.85, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -54,15 +63,22 @@ const MoodFlash: React.FC = () => {
 
 export const Reel: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: '#000' }}>
-    {SLIDES.map((slide) => (
+    {TIMELINE.map(({ slide, audio, start, duration, captionScale }) => (
       <Sequence
         key={slide.id}
-        from={Math.round(slide.start * FPS)}
-        durationInFrames={Math.round(slide.duration * FPS)}
+        from={Math.round(start * FPS)}
+        durationInFrames={Math.round(duration * FPS)}
         name={`Слайд ${slide.id}`}
       >
         <Slide slide={slide} />
-        <Captions captions={slide.captions} />
+        {audio ? (
+          <Sequence from={Math.round(AUDIO_OFFSET * FPS)} name="Озвучка">
+            <Audio src={staticFile(`audio/${audio.file}`)} />
+            <Captions captions={slide.captions} scale={captionScale} />
+          </Sequence>
+        ) : (
+          <Captions captions={slide.captions} />
+        )}
         {slide.badge ? <Badge text={slide.badge} /> : null}
       </Sequence>
     ))}

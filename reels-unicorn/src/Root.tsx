@@ -1,7 +1,8 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { Reel } from './Reel';
-import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from './script';
+import { FPS, HEIGHT, WIDTH } from './script';
+import { TOTAL_FRAMES } from './timeline';
 
 export const RemotionRoot: React.FC = () => (
   <Composition

@@ -7,10 +7,12 @@
   "scripts": {
     "generate:images": "node scripts/generate-images.mjs",
     "studio": "remotion studio",
-    "render": "remotion render UnicornReel out/unicorn-reel.mp4"
+    "render": "remotion render UnicornReel out/unicorn-reel.mp4",
+    "generate:voiceover": "node scripts/generate-voiceover.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.507",
+    "@remotion/media-parser": "^4.0.507",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.507"

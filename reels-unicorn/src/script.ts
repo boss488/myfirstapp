@@ -31,6 +31,14 @@ export type Slide = {
   pan: 'up' | 'down' | 'left' | 'right';
 };
 
+/** Етнічний і побутовий контекст — без нього модель малює американські інтер'єри. */
+const CONTEXT =
+  'Present-day Ukraine. Ukrainian Eastern European family, Slavic faces, light or ash-brown hair, ' +
+  'pale skin. Interiors read as Ukrainian, never American: panel-house apartments with wallpapered ' +
+  'walls, plastic double-glazed windows, a radiator under the window, tiled kitchen backsplash, ' +
+  'budget flat-pack furniture mixed with older Soviet-era pieces; schools with high ceilings, oil-painted ' +
+  'walls and wooden desks. Absolutely no English text, no Latin signage, no American props in the frame. ';
+
 const LOOK =
   'Shot on iPhone, vertical 9:16, wide 26mm lens, natural available light only, ' +
   'no studio lighting, visible grain in the shadows, slight handheld motion blur, ' +
@@ -56,6 +64,7 @@ export const SLIDES: Slide[] = [
       'against a concrete wall, knees pulled up, looking sideways at a glowing phone. Her mother ' +
       'crouches beside her zipping up her jacket, both caught mid-motion. A blurred family with a ' +
       'dog in the background. Cold overhead emergency light mixed with the warm glow of the screen. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -74,6 +83,7 @@ export const SLIDES: Slide[] = [
       "Extreme close-up of a mother's hand scrolling a school chat on her phone, thumb blurred in " +
       'motion, screen sharp. Behind the hand, out of focus, a child asleep on a backpack. Dark ' +
       'shelter interior, faces lit only by the screen, heavy shadow grain. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -93,6 +103,7 @@ export const SLIDES: Slide[] = [
       'mattress on the floor. A 13-year-old boy walks across the frame carrying a box of books, ' +
       'leaning from the weight, mid-step motion blur. His mother in the background holds a phone ' +
       'with her shoulder. Flat grey daylight from a large curtainless window, hard shadows. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -112,6 +123,7 @@ export const SLIDES: Slide[] = [
       "someone turning around. In the center, between two blurred heads, a girl holds her hand up, " +
       'supporting her tired elbow with the other hand, while the teacher looks the other way. ' +
       'Fluorescent ceiling light mixed with window light, slight green cast, foreground motion blur. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -132,6 +144,7 @@ export const SLIDES: Slide[] = [
       'other hand. The boy rests his cheek on his hand and stares at the wall. Half-drunk tea, an ' +
       'open laptop with a work document, crumbs and scattered pens. One warm lamp above the table, ' +
       'dark kitchen corners, motion blur on the pencil. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -153,6 +166,7 @@ export const SLIDES: Slide[] = [
       'call grid of classmates and a teacher explaining something. She is raising her hand mid-motion ' +
       'and smiling at the screen. A cat lies on her notebook. Soft side sunlight from the window with ' +
       'dust motes in the beam, warm natural colors. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -173,6 +187,7 @@ export const SLIDES: Slide[] = [
       "gesturing at a whiteboard, a side grid of children's faces, one boy laughing. In the foreground, " +
       'a blurred ear and a strand of hair of the child watching. Screen glow on the face, faint screen ' +
       'moire and refresh banding, warm dim room behind. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -192,6 +207,7 @@ export const SLIDES: Slide[] = [
       'of about ten kids’ faces and a colorful game-like progress interface with coins and crystals on ' +
       'the side. The child is laughing, wearing mismatched socks, legs crossed up in the air mid-motion. ' +
       'Scattered building blocks and a hair tie nearby. Daylight from the window plus screen glow. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -214,6 +230,7 @@ export const SLIDES: Slide[] = [
       'lesson, an unfamiliar city skyline outside. They write in a notebook with one hand while holding ' +
       'an earbud with the other. An unpacked suitcase on the floor. Strong backlight from the window, ' +
       'face partly in shadow, HDR halo along the edges, motion blur on the pen. ' +
+      CONTEXT +
       LOOK,
   },
   {
@@ -236,9 +253,25 @@ export const SLIDES: Slide[] = [
       'mid-click on the trackpad, the child points at the screen and talks. Natural, unforced smiles. ' +
       'Warm evening kitchen light plus screen glow. The lower third of the frame is intentionally empty ' +
       'and uncluttered, leaving room for a text overlay. ' +
+      CONTEXT +
       LOOK,
   },
 ];
+
+/**
+ * Друга половина ролика — це вже рішення, а не біль. Аудиторія платить 11–15 тис. грн/міс,
+ * тож кадри мають виглядати доглянутою середньокласовою квартирою, а не бідністю.
+ */
+const WARM_HOME =
+  'The home is tidy, recently renovated and cared for: fresh plain walls, good light, ' +
+  'modern but modest furniture, house plants, a comfortable middle-class Ukrainian family. ' +
+  'Lived-in and slightly messy, never shabby or poor. ';
+
+for (const slide of SLIDES) {
+  if (slide.mood === 'warm') {
+    slide.prompt += WARM_HOME;
+  }
+}
 
 export const TOTAL_SECONDS = SLIDES.reduce((sum, s) => sum + s.duration, 0);
 export const TOTAL_FRAMES = Math.round(TOTAL_SECONDS * FPS);

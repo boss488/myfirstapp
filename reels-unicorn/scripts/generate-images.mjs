@@ -36,7 +36,8 @@ const only = process.env.ONLY
 
 await mkdir(OUT_DIR, { recursive: true });
 
-const map = {};
+// Стартуємо з уже згенерованих слайдів, щоб ONLY=... не витирав решту мапи.
+const map = await readExistingManifest();
 for (const slide of SLIDES) {
   if (only && !only.has(slide.id)) continue;
 
@@ -84,6 +85,18 @@ await writeFile(
 );
 
 console.log(`\nГотово: ${Object.keys(map).length}/${SLIDES.length} слайдів. Далі — npm run render`);
+
+/** Читає поточну мапу зображень; порожня, якщо файлу ще немає або він порожній. */
+async function readExistingManifest() {
+  const { readFile } = await import('node:fs/promises');
+  try {
+    const src = await readFile(MANIFEST, 'utf8');
+    const json = src.slice(src.indexOf('{'), src.lastIndexOf('}') + 1);
+    return JSON.parse(json);
+  } catch {
+    return {};
+  }
+}
 
 /** Витягує SLIDES зі script.ts, знявши типи через голий eval модуля. */
 async function loadSlides() {

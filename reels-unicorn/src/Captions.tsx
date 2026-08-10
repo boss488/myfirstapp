@@ -5,7 +5,10 @@ import type { Caption } from './script';
 const FONT =
   '"Inter", "Helvetica Neue", "Segoe UI", "Noto Sans", "DejaVu Sans", system-ui, sans-serif';
 
-export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
+export const Captions: React.FC<{ captions: Caption[]; scale?: number }> = ({
+  captions,
+  scale = 1,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -20,8 +23,8 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
       }}
     >
       {captions.map((c, i) => {
-        const from = Math.round(c.from * fps);
-        const to = Math.round((c.from + c.duration) * fps);
+        const from = Math.round(c.from * scale * fps);
+        const to = Math.round((c.from + c.duration) * scale * fps);
         if (frame < from || frame >= to) {
           return null;
         }
